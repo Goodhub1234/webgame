@@ -1,1 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>캠퍼스 가위바위보</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <a class="home-link" href="../../index.html" aria-label="메인 페이지로 이동">홈</a>
+      <h1 class="game-title">캠퍼스 가위바위보</h1>
+      <div class="round-badge" id="round-display" aria-live="polite">1 / 5</div>
+    </header>
+
+    <main class="main-content">
+      <!-- 시작 화면 (ready) -->
+      <section class="card start-screen" id="start-screen" aria-labelledby="start-heading">
+        <h2 id="start-heading" class="start-heading">컴퓨터와 5라운드 대결</h2>
+        <p class="start-desc">가위, 바위, 보 중 하나를 선택해 컴퓨터와 겨뤄보세요.</p>
+        <ul class="rule-list">
+          <li>한 게임은 정확히 5라운드로 진행됩니다.</li>
+          <li>무승부도 1라운드로 계산됩니다.</li>
+          <li>5라운드 종료 후 승수와 패수를 비교해 최종 승패를 가립니다.</li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-large" id="start-btn">시작</button>
+      </section>
+
+      <!-- 게임 보드 (choosing / judging / review / finished) -->
+      <section class="card game-board" id="game-screen" hidden aria-label="게임 진행 영역">
+        <div class="scoreboard" aria-label="점수판">
+          <div class="score-item score-win">
+            <span class="score-label">승</span>
+            <strong class="score-value" id="wins-count">0</strong>
+          </div>
+          <div class="score-item score-loss">
+            <span class="score-label">패</span>
+            <strong class="score-value" id="losses-count">0</strong>
+          </div>
+          <div class="score-item score-draw">
+            <span class="score-label">무</span>
+            <strong class="score-value" id="draws-count">0</strong>
+          </div>
+        </div>
+
+        <div class="arena">
+          <div class="fighter-card" id="player-card">
+            <span class="fighter-label">나</span>
+            <div class="fighter-choice" id="player-choice-display">?</div>
+          </div>
+          <div class="vs-badge" aria-hidden="true">VS</div>
+          <div class="fighter-card" id="computer-card">
+            <span class="fighter-label">컴퓨터</span>
+            <div class="fighter-choice" id="computer-choice-display">?</div>
+          </div>
+        </div>
+
+        <div class="result-banner" id="result-display" aria-live="polite">
+          가위, 바위, 보를 선택하세요!
+        </div>
+
+        <div class="choice-group" role="group" aria-label="가위바위보 선택">
+          <button type="button" class="btn btn-choice" data-choice="가위" aria-label="가위">
+            <span class="key-hint" aria-hidden="true">1</span>
+            <span class="choice-graphic" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-choice" data-choice="바위" aria-label="바위">
+            <span class="key-hint" aria-hidden="true">2</span>
+            <span class="choice-graphic" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-choice" data-choice="보" aria-label="보">
+            <span class="key-hint" aria-hidden="true">3</span>
+            <span class="choice-graphic" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="control-group">
+          <button type="button" class="btn btn-primary" id="next-btn" disabled>다음 라운드</button>
+          <button type="button" class="btn btn-secondary" id="restart-btn" disabled>재시작</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      5라운드 대결 · 웹 아케이드
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

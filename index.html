@@ -1,49 +1,101 @@
 <!doctype html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>나의 프로필</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹 오락실 · 게임 목록</title>
+  <link rel="stylesheet" href="arcade.css" />
 </head>
-
 <body>
+  <div class="steam-shell">
+    <header class="steam-header">
+      <div class="header-left">
+        <h1>WEB ARCADE</h1>
+        <p class="header-sub">서버·로그인 없이 바로 실행되는 미니게임 3종</p>
+      </div>
+      <nav class="header-nav" aria-label="주 메뉴">
+        <a class="nav-btn is-active" href="index.html" aria-current="page">전체 게임</a>
+        <a class="nav-btn" href="about.html">소개</a>
+      </nav>
+    </header>
 
-    <main class="card">
+    <section class="filter-bar" aria-label="목록 안내">
+      <div class="filter-meta">
+        <span class="filter-label">플랫폼</span>
+        <span class="filter-value">PC 키보드 · 모바일 터치</span>
+      </div>
+      <div class="filter-meta">
+        <span class="filter-label">등록 게임</span>
+        <span class="filter-value">총 3종 (즉시 플레이)</span>
+      </div>
+    </section>
 
-        <nav class="menu">
-            <a href="index.html">홈</a>
-            <a href="about.html">소개</a>
-        </nav>
+    <main aria-label="게임 목록">
+      <section class="games" aria-label="플레이 가능한 게임">
+        <a class="tile tile-rps" href="games/rps/index.html" aria-label="캠퍼스 가위바위보 게임 시작하기">
+          <div class="tile-thumb thumb-rps" aria-hidden="true">
+            <span class="thumb-emoji">🐹</span>
+            <span class="thumb-label">RPS 5 ROUNDS</span>
+          </div>
+          <div class="tile-body">
+            <h2 class="tile-title">CAMPUS RPS · 캠퍼스 가위바위보</h2>
+            <p class="tile-date">5라운드 단판 승부 · 귀여운 햄스터 이모지 에디션</p>
+            <div class="tile-meter" aria-hidden="true">
+              <span class="meter-fill" style="width: 72%;"></span>
+            </div>
+            <div class="tile-tags">
+              <span>캐주얼</span>
+              <span>5라운드</span>
+              <span>햄스터 이모지</span>
+              <span>단축키 1·2·3</span>
+              <span>모바일 지원</span>
+            </div>
+          </div>
+        </a>
 
-        <h1>나의 프로필</h1>
-        <img src="profile.png" alt="프로필 사진" width="160">
-        <p>웹 개발을 배우는 슈퍼 대학생입니다.</p>
-        <h2>관심 분야</h2>
-        <ul>
-            <li>인공지능</li>
-            <li>웹 디자인</li>
-            <li>게임 개발</li>
-        </ul>
-        <h2>학습 목표</h2>
-        <ol>
-            <li>HTML과 CSS 기본기 익히기</li>
-            <li>JavaScript로 간단한 게임 만들기</li>
-            <li>나만의 웹 서비스 완성하기</li>
-        </ol>
-        <a href="about.html">자세히 보기</a>
-        <section>
-            <h2>클릭 카운터</h2>
-            <p id="count">0</p>
-            <button id="plus" type="button">+1</button>
-            <button id="minus" type="button">-1</button>
-            <button id="reset" type="button">초기화</button>
-            <p id="message"></p>
-        </section>
+        <a class="tile tile-tetris" href="games/tetris/index.html" aria-label="1대1 대전 테트리스 게임 시작하기">
+          <div class="tile-thumb thumb-tetris" aria-hidden="true">
+            <span class="thumb-emoji">🧱</span>
+            <span class="thumb-label">VS AI TETRIS</span>
+          </div>
+          <div class="tile-body">
+            <h2 class="tile-title">VS TETRIS · 1대1 대전 테트리스</h2>
+            <p class="tile-date">AI 실시간 대전 · 0~100 난이도 조절 및 무한 진화 모드</p>
+            <div class="tile-meter" aria-hidden="true">
+              <span class="meter-fill" style="width: 92%;"></span>
+            </div>
+            <div class="tile-tags">
+              <span>퍼즐</span>
+              <span>1대1 대전</span>
+              <span>휴리스틱 AI</span>
+              <span>난이도 0~100</span>
+              <span>방해 블록</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="tile tile-blackjack" href="games/blackjack/index.html" aria-label="교육용 웹 블랙잭 게임 시작하기">
+          <div class="tile-thumb thumb-blackjack" aria-hidden="true">
+            <span class="thumb-emoji">🃏</span>
+            <span class="thumb-label">BLACKJACK</span>
+          </div>
+          <div class="tile-body">
+            <h2 class="tile-title">EDU BLACKJACK · 교육용 웹 블랙잭</h2>
+            <p class="tile-date">52장 덱 셔플 · Soft/Hard 에이스 계산 및 무제한 올인 베팅</p>
+            <div class="tile-meter" aria-hidden="true">
+              <span class="meter-fill" style="width: 82%;"></span>
+            </div>
+            <div class="tile-tags">
+              <span>카드</span>
+              <span>전략</span>
+              <span>더블 다운</span>
+              <span>인슈어런스</span>
+              <span>로컬 기록 저장</span>
+            </div>
+          </div>
+        </a>
+      </section>
     </main>
+  </div>
 </body>
-
 </html>

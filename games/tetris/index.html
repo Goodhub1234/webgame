@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>1대1 대전 테트리스 (VS AI)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <a class="home-link" href="../../index.html" aria-label="메인 페이지로 이동">홈</a>
+        <h1 class="game-title">VS TETRIS</h1>
+      </div>
+      <div class="top-bar-info">
+        <span class="info-pill">TIME <strong id="timer-display">00:00</strong></span>
+        <span class="info-pill">AI 난이도 <strong id="difficulty-display">20</strong></span>
+        <button type="button" class="btn btn-secondary btn-sm" id="pause-btn" disabled>일시정지</button>
+      </div>
+    </header>
+
+    <!-- 타이틀 / 난이도 선택 화면 -->
+    <main class="main-stage">
+      <section class="overlay-card" id="title-screen" aria-labelledby="title-heading">
+        <h2 id="title-heading" class="overlay-title">1대1 대전 테트리스</h2>
+        <p class="overlay-desc">
+          플레이어 점수가 오를수록 AI 난이도가 점진적으로 상승합니다.<br />
+          시작 AI 난이도를 <strong>0 ~ 100 (10 단위)</strong> 중에서 선택하세요.
+        </p>
+
+        <div class="difficulty-grid" id="difficulty-buttons" role="group" aria-label="AI 시작 난이도 선택">
+          <button type="button" class="btn btn-diff" data-diff="0">0</button>
+          <button type="button" class="btn btn-diff" data-diff="10">10</button>
+          <button type="button" class="btn btn-diff is-selected" data-diff="20">20</button>
+          <button type="button" class="btn btn-diff" data-diff="30">30</button>
+          <button type="button" class="btn btn-diff" data-diff="40">40</button>
+          <button type="button" class="btn btn-diff" data-diff="50">50</button>
+          <button type="button" class="btn btn-diff" data-diff="60">60</button>
+          <button type="button" class="btn btn-diff" data-diff="70">70</button>
+          <button type="button" class="btn btn-diff" data-diff="80">80</button>
+          <button type="button" class="btn btn-diff" data-diff="90">90</button>
+          <button type="button" class="btn btn-diff" data-diff="100">100</button>
+        </div>
+
+        <p class="selected-diff-text" id="selected-diff-desc">
+          선택된 시작 난이도: <strong>20</strong> (초보 · 점수 상승 시 자동 강화)
+        </p>
+
+        <button type="button" class="btn btn-primary btn-large" id="start-btn">게임 시작</button>
+
+        <div class="key-guide">
+          <span><strong>← →</strong> 이동</span>
+          <span><strong>↑</strong> 회전</span>
+          <span><strong>↓</strong> 소프트드롭</span>
+          <span><strong>Space</strong> 하드드롭</span>
+          <span><strong>C / Shift</strong> 홀드</span>
+          <span><strong>P</strong> 일시정지</span>
+        </div>
+      </section>
+
+      <!-- 플레이 중 실시간 난이도 조절 바 -->
+      <div class="live-diff-bar" id="live-diff-bar" hidden role="group" aria-label="플레이 중 AI 난이도 실시간 변경">
+        <span class="live-diff-label">실시간 AI 난이도:</span>
+        <div class="live-diff-buttons" id="live-diff-buttons">
+          <button type="button" class="btn btn-live-diff" data-diff="0">0</button>
+          <button type="button" class="btn btn-live-diff" data-diff="10">10</button>
+          <button type="button" class="btn btn-live-diff" data-diff="20">20</button>
+          <button type="button" class="btn btn-live-diff" data-diff="30">30</button>
+          <button type="button" class="btn btn-live-diff" data-diff="40">40</button>
+          <button type="button" class="btn btn-live-diff" data-diff="50">50</button>
+          <button type="button" class="btn btn-live-diff" data-diff="60">60</button>
+          <button type="button" class="btn btn-live-diff" data-diff="70">70</button>
+          <button type="button" class="btn btn-live-diff" data-diff="80">80</button>
+          <button type="button" class="btn btn-live-diff" data-diff="90">90</button>
+          <button type="button" class="btn btn-live-diff" data-diff="100">100</button>
+        </div>
+      </div>
+
+      <!-- 1대1 게임 화면 -->
+      <div class="game-wrapper" id="game-wrapper" hidden>
+        <!-- 플레이어 보드 -->
+        <section class="board-container player" aria-label="플레이어 보드">
+          <aside class="side-panel left-panel">
+            <div class="mini-box">
+              <span class="box-label">HOLD</span>
+              <canvas id="player-hold-canvas" width="96" height="72"></canvas>
+            </div>
+            <div class="garbage-box">
+              <span class="box-label">공격대기</span>
+              <div class="garbage-track">
+                <div class="garbage-fill" id="player-garbage-fill"></div>
+              </div>
+              <span class="garbage-count" id="player-garbage-count">0</span>
+            </div>
+            <div class="mobile-next-box">
+              <span class="box-label">NEXT</span>
+              <canvas id="player-next-mobile-canvas" width="96" height="144"></canvas>
+            </div>
+          </aside>
+
+          <div class="board-frame" id="player-board-frame">
+            <div class="board-header-tag">PLAYER</div>
+            <canvas class="main-board" id="player-canvas" width="300" height="600"></canvas>
+            <div class="event-popup" id="player-popup" aria-live="polite"></div>
+          </div>
+
+          <aside class="side-panel right-panel">
+            <div class="mini-box desktop-next-box">
+              <span class="box-label">NEXT</span>
+              <canvas id="player-next-canvas" width="96" height="216"></canvas>
+            </div>
+            <div class="hud-box">
+              <div class="hud-item"><span>SCORE</span><strong id="player-score">0</strong></div>
+              <div class="hud-item"><span>LINES</span><strong id="player-lines">0</strong></div>
+              <div class="hud-item"><span>COMBO</span><strong id="player-combo">0</strong></div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- AI 보드 -->
+        <section class="board-container ai" aria-label="컴퓨터 AI 보드">
+          <aside class="side-panel left-panel">
+            <div class="mini-box">
+              <span class="box-label">HOLD</span>
+              <canvas id="ai-hold-canvas" width="96" height="72"></canvas>
+            </div>
+            <div class="garbage-box">
+              <span class="box-label">공격대기</span>
+              <div class="garbage-track">
+                <div class="garbage-fill" id="ai-garbage-fill"></div>
+              </div>
+              <span class="garbage-count" id="ai-garbage-count">0</span>
+            </div>
+          </aside>
+
+          <div class="board-frame" id="ai-board-frame">
+            <div class="board-header-tag">COMPUTER (AI <span id="ai-board-diff">20</span>)</div>
+            <canvas class="main-board" id="ai-canvas" width="300" height="600"></canvas>
+            <div class="event-popup" id="ai-popup" aria-live="polite"></div>
+          </div>
+
+          <aside class="side-panel right-panel">
+            <div class="mini-box">
+              <span class="box-label">NEXT</span>
+              <canvas id="ai-next-canvas" width="96" height="216"></canvas>
+            </div>
+            <div class="hud-box">
+              <div class="hud-item"><span>SCORE</span><strong id="ai-score">0</strong></div>
+              <div class="hud-item"><span>LINES</span><strong id="ai-lines">0</strong></div>
+              <div class="hud-item"><span>COMBO</span><strong id="ai-combo">0</strong></div>
+            </div>
+          </aside>
+        </section>
+      </div>
+
+      <!-- 모바일 터치 컨트롤 -->
+      <footer class="touch-controls" id="touch-controls" hidden aria-label="모바일 터치 조작">
+        <div class="d-pad">
+          <button type="button" class="touch-btn" id="touch-left" aria-label="왼쪽 이동">←</button>
+          <button type="button" class="touch-btn" id="touch-down" aria-label="아래로 이동">↓</button>
+          <button type="button" class="touch-btn" id="touch-right" aria-label="오른쪽 이동">→</button>
+        </div>
+        <button type="button" class="touch-btn touch-drop" id="touch-drop" aria-label="하드 드롭">DROP</button>
+        <div class="action-pad">
+          <button type="button" class="touch-btn" id="touch-rotate" aria-label="회전">회전</button>
+          <button type="button" class="touch-btn" id="touch-hold" aria-label="홀드">HOLD</button>
+        </div>
+      </footer>
+
+      <!-- 카운트다운 / 일시정지 / 게임오버 모달 -->
+      <div class="modal-backdrop" id="modal-backdrop" hidden>
+        <div class="modal-box" id="countdown-modal" hidden>
+          <div class="countdown-number" id="countdown-text">3</div>
+        </div>
+
+        <div class="modal-box" id="pause-modal" hidden>
+          <h2>일시정지</h2>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="resume-btn">계속하기</button>
+            <button type="button" class="btn btn-secondary" id="restart-match-btn">다시 시작</button>
+            <button type="button" class="btn btn-secondary" id="back-title-btn">난이도 선택</button>
+          </div>
+        </div>
+
+        <div class="modal-box" id="gameover-modal" hidden>
+          <h2 id="gameover-title">게임 종료</h2>
+          <p id="gameover-summary">결과 요약</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="rematch-btn">리매치</button>
+            <button type="button" class="btn btn-secondary" id="gameover-title-btn">난이도 선택</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

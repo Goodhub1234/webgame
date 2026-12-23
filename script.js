@@ -1,30 +1,71 @@
-let count = 0;
-const output = document.querySelector("#count");
-const message = document.querySelector("#message");
+(() => {
+  "use strict";
 
-function render() {
-    output.textContent = count;
-    if (count === 20) {
-        message.textContent = "최대 점수";
-    } else if (count >= 10) {
-        message.textContent = "목표 달성!";
-    } else {
-        message.textContent = "계속 도전하세요.";
-    }
-}
+  const RECENT_KEY = "web_arcade_recent_v1";
+  const BLACKJACK_KEY = "edu_blackjack_stats_v1";
 
-document.querySelector("#plus").addEventListener("click", () => {
-    if (count < 20) {
-        count += 1;
-        render();
+  const filterButtons = Array.from(document.querySelectorAll(".btn-filter"));
+  const gameCards = Array.from(document.querySelectorAll(".game-card"));
+  const playLinks = Array.from(document.querySelectorAll(".btn-play"));
+  const recentGameName = document.getElementById("recent-game-name");
+  const blackjackBankrollBadge = document.getElementById("blackjack-bankroll-badge");
+
+  function loadRecentGame() {
+    try {
+      const recentTitle = localStorage.getItem(RECENT_KEY);
+      if (recentTitle) {
+        recentGameName.textContent = recentTitle;
+      }
+    } catch {
+      // localStorage 비활성 환경 무시
     }
-});
-document.querySelector("#minus").addEventListener("click", () => {
-    count = Math.max(0, count - 1);
-    render();
-});
-document.querySelector("#reset").addEventListener("click", () => {
-    count = 0;
-    render();
-});
-render();
+  }
+
+  function loadBlackjackBankroll() {
+    try {
+      const raw = localStorage.getItem(BLACKJACK_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (typeof parsed.bankroll === "number") {
+        blackjackBankrollBadge.textContent = `보유 잔고 ${parsed.bankroll.toLocaleString()}`;
+      }
+    } catch {
+      // localStorage 손상/비활성 무시
+    }
+  }
+
+  function applyFilter(category) {
+    filterButtons.forEach((btn) => {
+      const isSelected = btn.dataset.category === category;
+      btn.classList.toggle("is-active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    gameCards.forEach((card) => {
+      const matches = category === "all" || card.dataset.category === category;
+      card.hidden = !matches;
+    });
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyFilter(btn.dataset.category);
+    });
+  });
+
+  playLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const card = link.closest(".game-card");
+      const title = card?.dataset.gameTitle;
+      if (!title) return;
+      try {
+        localStorage.setItem(RECENT_KEY, title);
+      } catch {
+        // localStorage 비활성 환경 무시
+      }
+    });
+  });
+
+  loadRecentGame();
+  loadBlackjackBankroll();
+})();

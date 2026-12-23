@@ -1,0 +1,280 @@
+:root {
+  --steam-bg: #1b2838;
+  --steam-header: #171a21;
+  --steam-row: #16202d;
+  --steam-row-hover: #213245;
+  --steam-input: #2a475e;
+  --steam-cyan: #47bfff;
+  --steam-tag: #67c1f5;
+  --steam-text: #ffffff;
+  --steam-muted: #8f98a0;
+  --steam-sub: #c7d5e0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--steam-bg);
+  color: var(--steam-text);
+  font-family: "Motiva Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+img,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  min-height: 44px;
+}
+
+.steam-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.steam-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.steam-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.header-sub {
+  margin: 4px 0 0;
+  color: var(--steam-muted);
+  font-size: 0.9rem;
+}
+
+.header-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 3px;
+  background-color: var(--steam-input);
+  color: var(--steam-sub);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.is-active {
+  background-color: #3d6c8d;
+  color: #ffffff;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: rgba(0, 0, 0, 0.22);
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+
+.filter-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.filter-label {
+  color: var(--steam-muted);
+}
+
+.filter-value {
+  color: var(--steam-sub);
+  font-weight: 600;
+}
+
+/* 가로형 리스트 카드 */
+.games {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--steam-row);
+  padding: 12px;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tile:hover {
+  background-color: var(--steam-row-hover);
+  border-color: rgba(103, 193, 245, 0.4);
+}
+
+.tile:focus-visible,
+.nav-btn:focus-visible {
+  outline: 3px solid var(--steam-cyan);
+  outline-offset: 2px;
+}
+
+/* 좌측 16:9 썸네일 캡슐 */
+.tile-thumb {
+  width: 100%;
+  height: 110px;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.thumb-rps {
+  background: linear-gradient(135deg, #1e3a2f 0%, #14532d 100%);
+}
+
+.thumb-tetris {
+  background: linear-gradient(135deg, #172554 0%, #0369a1 100%);
+}
+
+.thumb-blackjack {
+  background: linear-gradient(135deg, #3b1d2e 0%, #78350f 100%);
+}
+
+.thumb-emoji {
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.thumb-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+}
+
+/* 우측 정보 영역 */
+.tile-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tile-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--steam-text);
+  letter-spacing: 0.01em;
+}
+
+.tile-date {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--steam-muted);
+}
+
+.tile-meter {
+  width: 100%;
+  max-width: 460px;
+  height: 6px;
+  background-color: rgba(0, 0, 0, 0.35);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 2px 0;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #3a9bed 0%, var(--steam-cyan) 100%);
+}
+
+.tile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.tile-tags span {
+  font-size: 0.76rem;
+  color: var(--steam-tag);
+  background-color: rgba(103, 193, 245, 0.12);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .steam-shell {
+    padding: 8px 0 24px;
+  }
+
+  .tile {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 640px) {
+  .steam-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tile {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 14px;
+  }
+
+  .tile-thumb {
+    width: 224px;
+    height: 105px;
+  }
+}

@@ -1,1 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>교육용 웹 블랙잭</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <a class="home-link" href="../../index.html" aria-label="메인 페이지로 이동">홈</a>
+        <h1 class="game-title">교육용 웹 블랙잭</h1>
+      </div>
+      <div class="status-pills" aria-label="현재 자금 및 덱 상태">
+        <div class="pill">잔고 <strong id="bankroll-display">1,000</strong></div>
+        <div class="pill">베팅 <strong id="bet-display">0</strong></div>
+        <div class="pill">덱 <strong id="deck-display">52/52</strong></div>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <!-- 좌측: 통계 패널 -->
+      <aside class="panel stats-panel" aria-label="누적 통계">
+        <h2 class="panel-title">학습 통계</h2>
+        <dl class="stats-list">
+          <div class="stat-row">
+            <dt>최고 잔고</dt>
+            <dd id="stat-peak">1,000</dd>
+          </div>
+          <div class="stat-row">
+            <dt>누적 손익</dt>
+            <dd id="stat-profit">0</dd>
+          </div>
+          <div class="stat-row">
+            <dt>진행 라운드</dt>
+            <dd id="stat-rounds">0</dd>
+          </div>
+          <div class="stat-row">
+            <dt>승 / 패 / 무</dt>
+            <dd id="stat-wld">0 / 0 / 0</dd>
+          </div>
+          <div class="stat-row">
+            <dt>블랙잭</dt>
+            <dd id="stat-blackjacks">0</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <!-- 중앙: 게임 테이블 -->
+      <section class="panel table-panel" aria-label="블랙잭 테이블">
+        <div class="hand-section">
+          <div class="hand-header">
+            <span class="hand-title">딜러</span>
+            <span class="score-badge" id="dealer-score-badge">0</span>
+          </div>
+          <div class="cards-row" id="dealer-cards" aria-label="딜러 카드"></div>
+        </div>
+
+        <div class="message-area">
+          <div class="status-banner" id="status-message" aria-live="polite">
+            칩을 선택해 베팅한 뒤 Deal을 눌러 시작하세요.
+          </div>
+          <div class="notice-banner" id="notice-message" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="hand-section">
+          <div class="hand-header">
+            <span class="hand-title">플레이어</span>
+            <span class="score-badge" id="player-score-badge">0</span>
+          </div>
+          <div class="cards-row" id="player-cards" aria-label="플레이어 카드"></div>
+        </div>
+
+        <!-- 조작 영역 -->
+        <div class="controls-area">
+          <!-- 베팅 컨트롤 (BETTING) -->
+          <div class="control-group" id="betting-controls">
+            <div class="chip-row" role="group" aria-label="칩 베팅">
+              <button type="button" class="btn btn-chip" data-chip="10">+10</button>
+              <button type="button" class="btn btn-chip" data-chip="50">+50</button>
+              <button type="button" class="btn btn-chip" data-chip="100">+100</button>
+              <button type="button" class="btn btn-chip" data-chip="500">+500</button>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn btn-secondary" id="clear-bet-btn">Clear</button>
+              <button type="button" class="btn btn-secondary" id="rebet-btn">Rebet</button>
+              <button type="button" class="btn btn-secondary" id="half-bet-btn">Half</button>
+              <button type="button" class="btn btn-secondary" id="allin-bet-btn">All-in</button>
+              <button type="button" class="btn btn-primary" id="deal-btn">Deal</button>
+            </div>
+          </div>
+
+          <!-- 인슈어런스 컨트롤 (INSURANCE_OFFER) -->
+          <div class="control-group action-row" id="insurance-controls" hidden>
+            <button type="button" class="btn btn-primary" id="insurance-yes-btn">Insurance</button>
+            <button type="button" class="btn btn-secondary" id="insurance-no-btn">No Insurance</button>
+          </div>
+
+          <!-- 플레이어 턴 컨트롤 (PLAYER_TURN) -->
+          <div class="control-group action-row" id="player-controls" hidden>
+            <button type="button" class="btn btn-primary" id="hit-btn">Hit</button>
+            <button type="button" class="btn btn-secondary" id="stand-btn">Stand</button>
+            <button type="button" class="btn btn-accent" id="double-btn">Double Down</button>
+          </div>
+
+          <!-- 정산 컨트롤 (SETTLEMENT) -->
+          <div class="control-group action-row" id="settlement-controls" hidden>
+            <button type="button" class="btn btn-primary" id="new-round-btn">New Round</button>
+          </div>
+
+          <!-- 파산 / 구제 컨트롤 (GAME_OVER) -->
+          <div class="control-group action-row" id="gameover-controls" hidden>
+            <button type="button" class="btn btn-primary" id="refill-btn">Refill +1,000</button>
+            <button type="button" class="btn btn-danger" id="reset-game-btn">Reset Game</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 우측: 최근 10판 히스토리 -->
+      <aside class="panel history-panel" aria-label="최근 기록">
+        <h2 class="panel-title">최근 10판 기록</h2>
+        <ul class="history-list" id="history-list">
+          <li class="history-empty">아직 완료된 라운드가 없습니다.</li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

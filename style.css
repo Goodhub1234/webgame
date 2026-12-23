@@ -1,78 +1,278 @@
-* {
-    box-sizing: border-box;
+:root {
+  --bg-page: #0f172a;
+  --bg-card: #1e293b;
+  --bg-surface: #0b1120;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --btn-primary: #2563eb;
+  --btn-primary-hover: #1d4ed8;
+  --color-win: #4ade80;
+  --color-draw: #fbbf24;
+  --color-accent: #38bdf8;
+  --border-subtle: rgba(248, 250, 252, 0.12);
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
-    margin: 0;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.arcade-app {
+  max-width: 1080px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top-header {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arcade-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.arcade-subtitle {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.top-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background-color: var(--bg-page);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 700;
+  border: 1px solid var(--border-subtle);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  background-color: var(--btn-primary);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-filter {
+  background-color: var(--bg-page);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-filter:hover {
+  background-color: #283548;
+  color: var(--text-primary);
+}
+
+.btn-filter.is-active {
+  background-color: var(--btn-primary);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.recent-box {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.recent-box strong {
+  color: var(--color-draw);
+}
+
+.games-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.game-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.game-card[hidden] {
+  display: none !important;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.badge-casual {
+  background-color: rgba(74, 222, 128, 0.16);
+  color: var(--color-win);
+}
+
+.badge-puzzle {
+  background-color: rgba(56, 189, 248, 0.16);
+  color: var(--color-accent);
+}
+
+.badge-card {
+  background-color: rgba(251, 191, 36, 0.16);
+  color: var(--color-draw);
+}
+
+.meta-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.card-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.card-features {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  flex: 1;
+}
+
+.card-features li + li {
+  margin-top: 4px;
+}
+
+.btn-play {
+  width: 100%;
+  background-color: var(--btn-primary);
+  color: #ffffff;
+  margin-top: 4px;
+}
+
+.btn-play:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.arcade-footer {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  padding: 8px 0;
+}
+
+@media (min-width: 768px) {
+  .arcade-app {
     padding: 24px;
-    background: #eef2f7;
-    font-family: Arial, sans-serif;
-    color: #243247;
-}
+    gap: 20px;
+  }
 
-.card {
-    max-width: 560px;
-    margin: 24px auto;
-    padding: 32px;
-    background: #ffffff;
-    border: 1px solid #dbe2ea;
-    border-top: 6px solid #2563eb;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
-}
+  .top-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 
-h1 {
-    color: #1d4ed8;
-}
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 
-h2 {
-    color: #1e40af;
-    border-bottom: 2px solid #e0edff;
-    padding-bottom: 6px;
-}
-
-a {
-    color: #2563eb;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 12px;
-    border: 3px solid #dbeafe;
-}
-
-.menu {
-    display: flex;
-    gap: 12px;
-}
-
-.menu a {
-    padding: 10px 16px;
-    background: #e0edff;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.menu a:hover {
-    background: #c5ddff;
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 12px;
-    }
-
-    .card {
-        padding: 20px;
-    }
-
-    .menu {
-        flex-direction: column;
-    }
-
-    .menu a {
-        text-align: center;
-    }
+  .games-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
